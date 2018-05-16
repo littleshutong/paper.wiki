@@ -1,4 +1,5 @@
 编译:g++ -I/usr/local/include example.cc -L/usr/local/bin -lfst -o example
+
 example.cc代码：
 ```c++
 #include <fst/fstlib.h>                                                                                                                                                                                        
