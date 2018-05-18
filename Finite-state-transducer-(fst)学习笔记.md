@@ -1,3 +1,4 @@
+### Write fst
 编译:g++ -I/usr/local/include example.cc -L/usr/local/bin -lfst -o example
 
 example.cc代码：
@@ -27,3 +28,5 @@ int main()
     return 0;
 }
 ```
+### Read fst
+编译: g++ -std=c++11 -I/usr/local/include test.cpp -L/usr/local/lib -lfst -ldl
