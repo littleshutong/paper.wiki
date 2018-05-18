@@ -1,11 +1,12 @@
 ### Write fst
-编译:g++ -I/usr/local/include example.cc -L/usr/local/bin -lfst -o example
+编译:g++ -I/usr/local/include buildfst.cc -L/usr/local/bin -lfst -o buildfst
 
-example.cc代码：
+buildfst.cc代码:
 ```c++
-#include <fst/fstlib.h>                                                                                                                                                                                        
-using namespace fst;  
-int main()
+#include <fst/fstlib.h> 
+using namespace fst;
+
+int main() 
 {
     // A vector FST is a general mutable FST
     StdVectorFst fst;
@@ -16,17 +17,31 @@ int main()
     // Arc constructor args: ilabel, olabel, weight, dest state ID.
     fst.AddArc(0, StdArc(1, 1, 0.5, 1));  // 1st arg is src state ID
     fst.AddArc(0, StdArc(2, 2, 1.5, 1));
-   
+
     // Adds state 1 and its arc.
     fst.AddState();
     fst.AddArc(1, StdArc(3, 3, 2.5, 2));
-  
+
     // Adds state 2 and set its final weight.
     fst.AddState();
     fst.SetFinal(2, 3.5);  // 1st arg is state ID, 2nd arg weight 
     fst.Write("binary.fst");
+    
     return 0;
 }
 ```
 ### Read fst
-编译: g++ -std=c++11 -I/usr/local/include test.cpp -L/usr/local/lib -lfst -ldl
+编译: g++ -std=c++11 -I/usr/local/include readfst.cc -L/usr/local/lib -lfst -ldl -o  readfst (注意构建gcc命令不好使)
+
+readfst.cc代码:
+``` c++
+#include <fst/fstlib.h> 
+using namespace fst;
+
+int main() 
+{
+    //Read fst
+    StdFst *fst = StdFst::Read("binary.fst");
+    return 0;
+}
+```
